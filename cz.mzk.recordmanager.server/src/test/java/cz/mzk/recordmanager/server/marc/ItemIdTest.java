@@ -66,6 +66,22 @@ public class ItemIdTest extends AbstractTest {
 	}
 
 	@Test
+	public void almaItemIdTest() {
+		ItemId type = ItemId.ALMA;
+		String record_id = "001234567";
+		String sigla = "BOA001";
+		DataField df = createField996();
+
+		Assert.assertNull(ItemId.getItemIdSubfield(type, df, sigla, record_id));
+
+		df = createField996("b", "996-item-42");
+		Subfield sf = ItemId.getItemIdSubfield(type, df, sigla, record_id);
+		Assert.assertNotNull(sf);
+		Assert.assertEquals(sf.getCode(), 't');
+		Assert.assertEquals(sf.getData(), "BOA001.001234567.996-item-42");
+	}
+
+	@Test
 	public void otherItemIdTest() {
 		ItemId type = ItemId.OTHER;
 		String record_id = "317000263953";

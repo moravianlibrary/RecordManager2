@@ -48,11 +48,21 @@ public enum ItemId implements StringValueEnum {
 			if (b.isEmpty()) return null;
 			return String.format(OTHER_STRING, sigla, b);
 		}
+	},
+
+	ALMA("alma") {
+		@Override
+		protected String createSubfield(final DataField df, final String sigla, final String recordId) {
+			String b = df.getSubfield('b') != null ? df.getSubfield('b').getData() : "";
+			if (b.isEmpty() || recordId == null) return null;
+			return String.format(ALMA_STRING, sigla, recordId, b);
+		}
 	};
 
 	private static final MarcFactory MARC_FACTORY = new MarcFactoryImpl();
 	private static final char ITEM_ID_SUBFIELD_CHAR = 't';
 	private static final String ALEPH_STRING = "%s.%s.%s";
+	private static final String ALMA_STRING = "%s.%s.%s";
 	private static final String OTHER_STRING = "%s.%s";
 	private static final Pattern ALEPH_CHAR = Pattern.compile("-");
 	private static final Pattern DAWINCI_ESCAPE_SLASH = Pattern.compile("/");
